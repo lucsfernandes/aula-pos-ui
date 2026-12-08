@@ -1,0 +1,50 @@
+<main class="cfp-shell">
+  <section class="cfp-card" aria-labelledby="dashboard-title">
+    <header class="cfp-pass-header">
+      <div class="pass-meta">
+        <span class="pass-badge">CFP · 2026</span>
+        <span class="pass-slot" aria-hidden="true">SUBMISSIONS DASHBOARD</span>
+      </div>
+      <h1 id="dashboard-title" class="cfp-title">Palestras submetidas</h1>
+      <p class="cfp-lead">Acompanhe as propostas técnicas enviadas pela comunidade.</p>
+    </header>
+
+    @if (loading()) {
+      <p class="feedback feedback--loading" role="status" aria-live="polite">Carregando palestras...</p>
+    } @else if (errorMessage()) {
+      <p class="feedback feedback--error" role="alert">{{ errorMessage() }}</p>
+    } @else if (submissions().length === 0) {
+      <p class="feedback feedback--empty" role="status" aria-live="polite">
+        Ainda não há palestras submetidas.
+      </p>
+    } @else {
+      <div class="table-scroll" tabindex="0" aria-label="Tabela de palestras submetidas">
+        <table class="submissions-table">
+          <caption class="sr-only">Lista de palestras submetidas ao CFP 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">E-mail</th>
+              <th scope="col">Título da palestra</th>
+              <th scope="col">GDE</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (submission of submissions(); track submission.id) {
+              <tr>
+                <th scope="row">{{ submission.name }}</th>
+                <td>{{ submission.email }}</td>
+                <td>{{ submission.talkTitle }}</td>
+                <td>{{ submission.isGDE ? 'Sim' : 'Não' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <nav class="dashboard-actions" aria-label="Navegação do CFP">
+      <a class="nav-btn" routerLink="/">Submeter nova palestra</a>
+    </nav>
+  </section>
+</main>

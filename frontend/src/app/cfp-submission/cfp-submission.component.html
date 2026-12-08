@@ -144,6 +144,7 @@
         <button type="submit" class="submit-btn" [disabled]="!canSubmit()">
           {{ status() === 'submitting' ? 'Enviando proposta...' : 'Enviar proposta' }}
         </button>
+        <a class="nav-btn" routerLink="/dashboard">Ver palestras submetidas</a>
       </div>
     </form>
   </section>

@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { SpeakerDTO } from '@org/shared-types';
 import { Subject } from 'rxjs';
 import { CfpService, CreateSpeakerPayload } from './cfp.service';
@@ -24,7 +25,7 @@ describe('CfpSubmissionComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [CfpSubmissionComponent],
-      providers: [{ provide: CfpService, useValue: { submit: submitMock } }],
+      providers: [provideRouter([]), { provide: CfpService, useValue: { submit: submitMock } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CfpSubmissionComponent);
@@ -51,6 +52,13 @@ describe('CfpSubmissionComponent', () => {
 
   it('should disable the submit button in the initial empty state', () => {
     expect(getSubmitButton().disabled).toBe(true);
+  });
+
+  it('should provide a navigation link to the dashboard', () => {
+    const dashboardLink = fixture.nativeElement.querySelector('a[routerLink="/dashboard"]') as HTMLAnchorElement;
+
+    expect(dashboardLink).not.toBeNull();
+    expect(dashboardLink.textContent).toContain('Ver palestras submetidas');
   });
 
   it('should keep the submit button disabled when name contains only whitespace', () => {

@@ -45,4 +45,23 @@ describe('SpeakersService', () => {
 
     expect(first.id).not.toBe(second.id);
   });
+
+  it('returns an empty list when there are no submissions', () => {
+    expect(service.findAll()).toEqual([]);
+  });
+
+  it('returns all submissions without exposing stored references', () => {
+    const created = service.create({
+      name: 'Ada Lovelace',
+      email: 'ada@example.com',
+      talkTitle: 'Signals na prática',
+      isGDE: true,
+    });
+
+    const submissions = service.findAll();
+    submissions[0].name = 'Altered name';
+
+    expect(submissions).toEqual([{ ...created, name: 'Altered name' }]);
+    expect(service.findAll()).toEqual([created]);
+  });
 });
