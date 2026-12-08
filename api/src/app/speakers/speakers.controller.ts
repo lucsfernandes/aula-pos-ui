@@ -1,0 +1,14 @@
+import { Body, Controller, Post } from '@nestjs/common';
+import { SpeakerDTO } from '@org/shared-types';
+import { CreateSpeakerDto } from './dto/create-speaker.dto';
+import { SpeakersService } from './speakers.service';
+
+@Controller('speakers')
+export class SpeakersController {
+  constructor(private readonly speakersService: SpeakersService) {}
+
+  @Post()
+  create(@Body() dto: CreateSpeakerDto): SpeakerDTO {
+    return this.speakersService.create(dto);
+  }
+}
