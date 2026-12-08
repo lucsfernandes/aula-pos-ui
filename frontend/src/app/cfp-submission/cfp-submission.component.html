@@ -1,0 +1,150 @@
+<main class="cfp-shell">
+  <section class="cfp-card" aria-labelledby="cfp-title">
+    <header class="cfp-pass-header">
+      <div class="pass-meta">
+        <span class="pass-badge">CFP · 2026</span>
+        <span class="pass-slot" aria-hidden="true">SPEAKER SUBMISSION</span>
+      </div>
+      <h1 id="cfp-title" class="cfp-title">Submeta sua palestra</h1>
+      <p class="cfp-lead">
+        Compartilhe sua proposta técnica com a comunidade. Campos marcados com
+        <span class="required-mark" aria-hidden="true">*</span> são obrigatórios.
+      </p>
+    </header>
+
+    <form
+      class="cfp-form"
+      aria-labelledby="cfp-title"
+      [attr.aria-busy]="status() === 'submitting'"
+      (submit)="onSubmit($event)"
+      novalidate
+    >
+      <div class="field-group">
+        <div class="field-header">
+          <label for="speaker-name" class="field-label">
+            Nome completo <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <span class="char-meter" aria-hidden="true">
+            {{ trimmedLength('name') }}/{{ constraints.name.max }}
+          </span>
+        </div>
+        <input
+          id="speaker-name"
+          name="name"
+          type="text"
+          class="field-input"
+          autocomplete="name"
+          placeholder="Ex.: Ada Lovelace"
+          required
+          aria-required="true"
+          [value]="form().name"
+          (input)="onTextInput('name', $event)"
+          (blur)="markTouched('name')"
+          [attr.aria-invalid]="fieldInvalid('name') ? 'true' : null"
+          [attr.aria-describedby]="fieldInvalid('name') ? 'speaker-name-error' : 'speaker-name-hint'"
+        />
+        <p id="speaker-name-hint" class="field-hint">
+          Entre {{ constraints.name.min }} e {{ constraints.name.max }} caracteres.
+        </p>
+        @if (fieldInvalid('name')) {
+          <p id="speaker-name-error" class="field-error">{{ errors().name }}</p>
+        }
+      </div>
+
+      <div class="field-group">
+        <label for="speaker-email" class="field-label">
+          E-mail <span class="required-mark" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="speaker-email"
+          name="email"
+          type="email"
+          class="field-input"
+          autocomplete="email"
+          placeholder="ada@example.com"
+          required
+          aria-required="true"
+          [value]="form().email"
+          (input)="onTextInput('email', $event)"
+          (blur)="markTouched('email')"
+          [attr.aria-invalid]="fieldInvalid('email') ? 'true' : null"
+          [attr.aria-describedby]="fieldInvalid('email') ? 'speaker-email-error' : null"
+        />
+        @if (fieldInvalid('email')) {
+          <p id="speaker-email-error" class="field-error">{{ errors().email }}</p>
+        }
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="talk-title" class="field-label">
+            Título da palestra <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <span class="char-meter" aria-hidden="true">
+            {{ trimmedLength('talkTitle') }}/{{ constraints.talkTitle.max }}
+          </span>
+        </div>
+        <input
+          id="talk-title"
+          name="talkTitle"
+          type="text"
+          class="field-input"
+          placeholder="Ex.: Signals na prática com Angular"
+          required
+          aria-required="true"
+          [value]="form().talkTitle"
+          (input)="onTextInput('talkTitle', $event)"
+          (blur)="markTouched('talkTitle')"
+          [attr.aria-invalid]="fieldInvalid('talkTitle') ? 'true' : null"
+          [attr.aria-describedby]="fieldInvalid('talkTitle') ? 'talk-title-error' : 'talk-title-hint'"
+        />
+        <p id="talk-title-hint" class="field-hint">
+          Entre {{ constraints.talkTitle.min }} e {{ constraints.talkTitle.max }} caracteres.
+        </p>
+        @if (fieldInvalid('talkTitle')) {
+          <p id="talk-title-error" class="field-error">{{ errors().talkTitle }}</p>
+        }
+      </div>
+
+      <div class="gde-card">
+        <input
+          id="speaker-gde"
+          name="isGDE"
+          type="checkbox"
+          class="gde-checkbox"
+          [checked]="form().isGDE"
+          (change)="onGdeChange($event)"
+          aria-describedby="speaker-gde-note"
+        />
+        <div class="gde-copy">
+          <label for="speaker-gde" class="gde-label">Sou GDE</label>
+          <span id="speaker-gde-note" class="gde-note">
+            Marque se você faz parte do programa Google Developer Experts.
+          </span>
+        </div>
+      </div>
+
+      @if (status() === 'success') {
+        <div role="status" aria-live="polite" class="feedback feedback--success">
+          <strong>Proposta registrada com sucesso.</strong>
+          <span>
+            Recebemos sua palestra{{ submittedTalkTitle() ? ' "' + submittedTalkTitle() + '"' : '' }}.
+          </span>
+        </div>
+      }
+
+      @if (status() === 'error') {
+        <div role="alert" class="feedback feedback--error">
+          <strong>Não foi possível concluir o envio.</strong>
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      <div class="form-actions">
+        <button type="submit" class="submit-btn" [disabled]="!canSubmit()">
+          {{ status() === 'submitting' ? 'Enviando proposta...' : 'Enviar proposta' }}
+        </button>
+      </div>
+    </form>
+  </section>
+</main>
